@@ -10,6 +10,9 @@ typedef struct
     int line;
 } Scanner;
 
+Scanner scanner;
+
+
 void initScanner(const char *source)
 {
     scanner.start = source;
@@ -282,4 +285,3 @@ Token scanToken()
     return errorToken("Unexpected character.");
 }
 
-Scanner scanner;
