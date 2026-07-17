@@ -7,6 +7,9 @@
 #include "vm.h"
 #include "value.h"
 
+
+static char* readFile(const char* path);
+
 static void repl()
 {
     char line[1024];
