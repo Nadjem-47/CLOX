@@ -51,6 +51,11 @@ static Value peek(int distance)
     return vm.stackTop[-1 - distance];
 }
 
+static bool isFalsey(Value value)
+{
+    return IS_NIL(value) || (IS_BOOL(value) && !AS_BOOL(value));
+}
+
 static InterpretResult run()
 {
 
@@ -98,6 +103,16 @@ static InterpretResult run()
             push(constant);
             break;
         }
+
+        case OP_NIL:
+            push(NIL_VAL);
+            break;
+        case OP_TRUE:
+            push(BOOL_VAL(true));
+            break;
+        case OP_FALSE:
+            push(BOOL_VAL(false));
+            break;
         case OP_ADD:
             BINARY_OP(NUMBER_VAL, +);
             break;
@@ -110,7 +125,9 @@ static InterpretResult run()
         case OP_DIVIDE:
             BINARY_OP(NUMBER_VAL, /);
             break;
-
+        case OP_NOT:
+            push(BOOL_VAL(isFalsey(pop())));
+            break;
         case OP_NEGATE:
             if (!IS_NUMBER(peek(0)))
             {
