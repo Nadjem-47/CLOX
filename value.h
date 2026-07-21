@@ -40,6 +40,7 @@ typedef struct
 } ValueArray;
 
 void initValueArray(ValueArray *array);
+bool valuesEqual(Value a, Value b);
 void writeValueArray(ValueArray *array, Value value);
 void freeValueArray(ValueArray *array);
 void printValue(Value value);
