@@ -11,6 +11,7 @@ typedef struct ObjString ObjString;
 struct Obj
 {
     ObjType type;
+    struct Obj* next;
 };
 
 struct ObjString
@@ -20,7 +21,9 @@ struct ObjString
     char *chars;
 };
 
+ObjString* takeString(char* chars, int length);
 ObjString *copyString(const char *chars, int length);
+void printObject(Value value);
 
 #define IS_STRING(value) isObjType(value, OBJ_STRING)
 
