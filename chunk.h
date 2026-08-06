@@ -18,6 +18,7 @@ typedef enum
     OP_LESS,
     OP_DIVIDE,
     OP_NEGATE,
+    OP_PRINT,
     OP_RETURN,
 } OpCode;
 
