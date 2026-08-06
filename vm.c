@@ -121,6 +121,9 @@ static InterpretResult run() {
       push(BOOL_VAL(false));
       break;
 
+    case OP_POP:
+      pop();
+      break;
     case OP_GREATER:
       BINARY_OP(BOOL_VAL, >);
       break;
